@@ -1,0 +1,44 @@
+# Core ML libraries
+transformers
+accelerate
+# torch
+safetensors
+
+# Data processing
+pandas
+scikit-learn
+tqdm
+
+# Unsloth for efficient fine-tuning and inference
+unsloth
+
+# Training and evaluation
+# trl
+# peft
+# bitsandbytes
+
+# Data sources
+kagglehub
+
+# Jupyter notebook support (if needed)
+# jupyter
+# ipykernel
+
+# Optional: Ollama for local inference
+# ollama
+
+# Additional utilities
+# huggingface_hub
+datasets
+wandb
+python-dotenv
+
+# Vietnamese text processing
+pyvi
+# weave
+
+# Semantic similarity and chunking
+# sentence-transformers
+xgboost
+
+sentencepiece

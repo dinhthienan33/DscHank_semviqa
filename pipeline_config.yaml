@@ -1,0 +1,68 @@
+# SemViQA Pipeline Configuration
+
+# Data Configuration
+data:
+  public_dataset: "anthiendinh/dsc-2025-public-test"
+  private_dataset: "anthiendinh/private-en"
+  train_file: "vihallu-train.csv"
+  public_test_file: "vihallu-public-test.csv"
+  private_test_file: "vihallu-private-test.csv"
+
+# Model Configuration
+models:
+  evidence_qa: "SemViQA/qatc-infoxlm-viwikifc"
+  binary_classification: "SemViQA/bc-infoxlm-viwikifc"
+  three_class_classification: "SemViQA/tc-infoxlm-viwikifc"
+
+# Label Mapping
+label_mapping:
+  SUPPORTED: "no"
+  REFUTED: "intrinsic"
+  NEI: "extrinsic"
+
+# Training Configuration
+training:
+  learning_rate: 3e-5
+  epochs: 10
+  batch_size: 8
+  max_length: 256
+  dropout: 0.3
+  patience: 5
+  accumulation_steps: 1
+  loss_type: "ce"
+  is_pretrained: true
+  num_classes: 3
+
+# SemViQA Configuration
+semviqa:
+  evidence_threshold: 0.5
+  length_ratio_threshold: 0.6
+  is_qatc_faster: false
+
+# Output Configuration
+output:
+  base_dir: "./semviqa_output"
+  model_dir: "finetuned_model"
+  predictions_file: "private_test_predictions.csv"
+  fixed_data_file: "fixed_test_data.csv"
+  training_data_file: "training_data.csv"
+
+# WandB Configuration
+wandb:
+  project: "semviqa-pipeline"
+  entity: null  # Set to your wandb entity if needed
+  log_artifacts: true
+  log_confusion_matrix: true
+  log_model_checkpoints: true
+
+# Hardware Configuration
+hardware:
+  device: "auto"  # auto, cuda, cpu
+  num_workers: 2
+  mixed_precision: false
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  log_to_file: true
+  log_file: "pipeline.log"
